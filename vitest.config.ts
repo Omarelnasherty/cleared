@@ -7,8 +7,8 @@ const src = fileURLToPath(new URL('./src/', import.meta.url));
 export default defineConfig({
   resolve: {
     alias: [
-      { find: /^cleared$/, replacement: `${src}index.ts` },
-      { find: /^cleared\/(.+)$/, replacement: `${src}$1.ts` },
+      { find: /^@omarelnasherty\/cleared$/, replacement: `${src}index.ts` },
+      { find: /^@omarelnasherty\/cleared\/(.+)$/, replacement: `${src}$1.ts` },
     ],
   },
 });
