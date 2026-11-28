@@ -1,5 +1,5 @@
-import { createMemoryStatusStore } from 'cleared';
-import { dataDeletion, deauthorize, deletionStatus } from 'cleared/express';
+import { createMemoryStatusStore } from '@omarelnasherty/cleared';
+import { dataDeletion, deauthorize, deletionStatus } from '@omarelnasherty/cleared/express';
 import express from 'express';
 
 /**

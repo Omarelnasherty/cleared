@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+## 0.2.1 (2026-11-28)
+
+- Publish to npm as `@omarelnasherty/cleared`. npm doesn't accept `cleared` because it's too close to an existing package name. The command is still `cleared`.
 - Ship the `cleared` command through a committed `bin/cleared.js` wrapper, so npm keeps it when publishing from a clean checkout.
 - Add `cleared playbook <permission>`, which prints what the reviewer needs to see, the screencast steps and a reviewer notes template for a permission, as text or JSON. `cleared playbook` lists the playbooks. The first one is `pages_show_list`.
 - Add the Messenger playbooks: `pages_messaging`, `pages_manage_metadata` and `pages_read_engagement`.

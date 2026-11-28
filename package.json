@@ -1,6 +1,6 @@
 {
-  "name": "cleared",
-  "version": "0.2.0",
+  "name": "@omarelnasherty/cleared",
+  "version": "0.2.1",
   "description": "Get your app through Meta App Review: data deletion callbacks, a pre-submission doctor and a playbook for every permission.",
   "keywords": [
     "meta",
@@ -78,5 +78,8 @@
     "express": "^5.3.0",
     "typescript": "^5.9.3",
     "vitest": "^3.2.7"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }

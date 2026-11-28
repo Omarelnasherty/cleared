@@ -10,7 +10,7 @@ Getting an app through Meta App Review means the same work every time: a data de
 cleared does that work for you:
 
 - **Callbacks.** Data deletion and deauthorize handlers for Express, Next.js and anything that speaks the Web `Request` API, with the status page Meta expects.
-- **Doctor.** `npx cleared doctor` reads your app settings through the Graph API, tests your URLs, webhooks and callbacks, and tells you what will get you rejected before you submit.
+- **Doctor.** `npx @omarelnasherty/cleared doctor` reads your app settings through the Graph API, tests your URLs, webhooks and callbacks, and tells you what will get you rejected before you submit.
 - **Playbooks.** For each common permission: what the reviewer needs to see, the screencast steps, and a template for the reviewer notes.
 
 > **Status:** 0.2.0, early development. The callbacks are ready: signed request parsing, the data deletion and deauthorize handlers, the status page and the Express and Next.js adapters, with an [example app](examples/express), a [callbacks guide](docs/callbacks.md) and the first [rejection pages](docs/rejections/README.md). `cleared doctor` checks the environment, the app settings it can read through the Graph API, your policy pages, your webhook subscriptions and, with `--deletion-url`, your data deletion callback, and lists what you need to check by hand. `cleared playbook` covers the Pages, Messenger and Instagram permissions: `pages_show_list`, `pages_messaging`, `pages_manage_metadata`, `pages_read_engagement`, `instagram_business_basic` and `instagram_business_manage_messages`. Follow the [roadmap](ROADMAP.md) for the rest.
@@ -18,7 +18,7 @@ cleared does that work for you:
 ## Install
 
 ```
-npm install cleared
+npm install @omarelnasherty/cleared
 ```
 
 Requires Node.js 20 or later.
@@ -26,7 +26,7 @@ Requires Node.js 20 or later.
 ## Data deletion callback
 
 ```ts
-import { createDataDeletionHandler } from 'cleared';
+import { createDataDeletionHandler } from '@omarelnasherty/cleared';
 
 export const handleDeletion = createDataDeletionHandler({
   appSecret: process.env.META_APP_SECRET!,
@@ -46,7 +46,7 @@ import {
   createDataDeletionHandler,
   createDeletionStatusHandler,
   createMemoryStatusStore,
-} from 'cleared';
+} from '@omarelnasherty/cleared';
 
 const store = createMemoryStatusStore();
 
@@ -59,7 +59,7 @@ The page is plain HTML without scripts. It shows the confirmation code and the s
 ## Deauthorize callback
 
 ```ts
-import { createDeauthorizeHandler } from 'cleared';
+import { createDeauthorizeHandler } from '@omarelnasherty/cleared';
 
 export const handleDeauthorize = createDeauthorizeHandler({
   appSecret: process.env.META_APP_SECRET!,
@@ -75,8 +75,8 @@ It verifies the signed request, calls `onDeauthorize` and answers 200.
 
 ```ts
 import express from 'express';
-import { createMemoryStatusStore } from 'cleared';
-import { dataDeletion, deauthorize, deletionStatus } from 'cleared/express';
+import { createMemoryStatusStore } from '@omarelnasherty/cleared';
+import { dataDeletion, deauthorize, deletionStatus } from '@omarelnasherty/cleared/express';
 
 const app = express();
 const store = createMemoryStatusStore();
@@ -109,7 +109,7 @@ With the App Router, each callback is a route file:
 
 ```ts
 // lib/meta.ts
-import { createMemoryStatusStore } from 'cleared';
+import { createMemoryStatusStore } from '@omarelnasherty/cleared';
 
 export const store = createMemoryStatusStore();
 export const appSecret = process.env.META_APP_SECRET!;
@@ -117,7 +117,7 @@ export const appSecret = process.env.META_APP_SECRET!;
 
 ```ts
 // app/meta/deletion/route.ts
-import { dataDeletion } from 'cleared/next';
+import { dataDeletion } from '@omarelnasherty/cleared/next';
 import { appSecret, store } from '@/lib/meta';
 
 export const { POST } = dataDeletion({
@@ -130,7 +130,7 @@ export const { POST } = dataDeletion({
 
 ```ts
 // app/meta/deletion-status/route.ts
-import { deletionStatus } from 'cleared/next';
+import { deletionStatus } from '@omarelnasherty/cleared/next';
 import { store } from '@/lib/meta';
 
 export const { GET } = deletionStatus({ store, appName: 'Example App' });
@@ -138,7 +138,7 @@ export const { GET } = deletionStatus({ store, appName: 'Example App' });
 
 ```ts
 // app/meta/deauthorize/route.ts
-import { deauthorize } from 'cleared/next';
+import { deauthorize } from '@omarelnasherty/cleared/next';
 import { appSecret } from '@/lib/meta';
 
 export const { POST } = deauthorize({
@@ -183,7 +183,7 @@ That object works as is with `bun run` and `deno serve`. On Workers, turn on the
 ```
 export META_APP_ID=1234567890
 export META_APP_SECRET=...
-npx cleared doctor
+npx @omarelnasherty/cleared doctor
 ```
 
 It reads your app settings through the Graph API with an app access token and checks the privacy policy URL, terms of service URL, app icon, category, app domains and deauthorize callback URL.
@@ -197,7 +197,7 @@ When a finding matches a message Meta shows, the report links to the [rejection 
 To test your data deletion callback, pass its URL:
 
 ```
-npx cleared doctor --deletion-url https://example.com/meta/deletion
+npx @omarelnasherty/cleared doctor --deletion-url https://example.com/meta/deletion
 ```
 
 The doctor signs a test request with your app secret, the same way Meta does, for user ID `0`, and posts it to the URL. It expects a 200 with a JSON `url` and `confirmation_code`, and then loads the status page at that `url`. It also sends a request with a wrong signature, which your callback should reject. Your `onDelete` runs for user `0`, so make sure it does nothing for a user it doesn't know.
@@ -211,10 +211,10 @@ The secret is only read from the environment. The doctor sends it only to graph.
 ## Playbooks
 
 ```
-npx cleared playbook pages_messaging
+npx @omarelnasherty/cleared playbook pages_messaging
 ```
 
-A playbook tells you what the reviewer needs to see for one permission, the screencast step by step, and a reviewer notes template with `<placeholders>` to fill in. Every screencast starts the same way: logged out, then the full login, with Facebook Login or, for the Instagram permissions, Business Login for Instagram. A playbook also names the permissions to request with it: `pages_messaging` needs `pages_manage_metadata` and `pages_show_list`. Run `npx cleared playbook` to list the permissions covered so far, and add `--json` for machine-readable output.
+A playbook tells you what the reviewer needs to see for one permission, the screencast step by step, and a reviewer notes template with `<placeholders>` to fill in. Every screencast starts the same way: logged out, then the full login, with Facebook Login or, for the Instagram permissions, Business Login for Instagram. A playbook also names the permissions to request with it: `pages_messaging` needs `pages_manage_metadata` and `pages_show_list`. Run `npx @omarelnasherty/cleared playbook` to list the permissions covered so far, and add `--json` for machine-readable output.
 
 ## Callbacks guide
 
