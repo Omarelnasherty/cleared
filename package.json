@@ -46,9 +46,10 @@
     }
   },
   "bin": {
-    "cleared": "./dist/bin.js"
+    "cleared": "bin/cleared.js"
   },
   "files": [
+    "bin",
     "dist"
   ],
   "engines": {

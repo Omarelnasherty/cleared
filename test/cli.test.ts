@@ -73,10 +73,14 @@ describe('cleared', () => {
     expect((await run(['doctor', '--nope'])).code).toBe(2);
   });
 
-  test('package.json points the bin at the built entry', async () => {
+  test('package.json points the bin at a committed wrapper around the built entry', async () => {
+    // npm drops a bin entry whose file is missing when it reads package.json,
+    // which happens before prepublishOnly builds dist.
     const pkg = JSON.parse(await readFile(new URL('../package.json', import.meta.url), 'utf8'));
-    expect(pkg.bin).toEqual({ cleared: './dist/bin.js' });
-    const bin = await readFile(new URL('../src/bin.ts', import.meta.url), 'utf8');
+    expect(pkg.bin).toEqual({ cleared: 'bin/cleared.js' });
+    expect(pkg.files).toContain('bin');
+    const bin = await readFile(new URL('../bin/cleared.js', import.meta.url), 'utf8');
     expect(bin.startsWith('#!/usr/bin/env node\n')).toBe(true);
+    expect(bin).toContain("import '../dist/bin.js';");
   });
 });
