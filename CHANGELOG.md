@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Add the WhatsApp playbooks: `whatsapp_business_messaging`, `whatsapp_business_management` and `business_management`. They use Facebook Login for Business, the login behind Embedded Signup.
+
 ## 0.2.1 (2026-11-28)
 
 - Publish to npm as `@omarelnasherty/cleared`. npm doesn't accept `cleared` because it's too close to an existing package name. The command is still `cleared`.

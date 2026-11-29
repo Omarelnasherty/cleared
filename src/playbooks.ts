@@ -1,5 +1,8 @@
 /** The login products a playbook can use. */
-export type Login = 'Facebook Login' | 'Business Login for Instagram';
+export type Login =
+  | 'Facebook Login'
+  | 'Facebook Login for Business'
+  | 'Business Login for Instagram';
 
 /** What to prepare for one permission before you submit it for App Review. */
 export interface Playbook {
@@ -38,6 +41,13 @@ const INSTAGRAM_MESSAGING =
   'https://developers.facebook.com/docs/instagram-platform/instagram-api-with-instagram-login/messaging-api';
 const INSTAGRAM_WEBHOOKS = 'https://developers.facebook.com/docs/instagram-platform/webhooks';
 
+const WHATSAPP_DOCS = 'https://developers.facebook.com/documentation/business-messaging/whatsapp';
+const WHATSAPP_PERMISSIONS = `${WHATSAPP_DOCS}/permissions/`;
+const WHATSAPP_APP_REVIEW = `${WHATSAPP_DOCS}/solution-providers/app-review`;
+const WHATSAPP_EMBEDDED_SIGNUP = `${WHATSAPP_DOCS}/embedded-signup/overview`;
+const WHATSAPP_SAMPLE_SUBMISSION =
+  'https://developers.facebook.com/docs/whatsapp/solution-providers/app-review/sample-submission';
+
 /** Steps that open every screencast, whatever the permission. */
 export function screencastStart(login: Login): string[] {
   return [
@@ -48,6 +58,31 @@ export function screencastStart(login: Login): string[] {
 }
 
 const PLAYBOOKS: readonly Playbook[] = [
+  {
+    permission: 'business_management',
+    product: 'Business Manager',
+    summary:
+      'Lets your app read and manage the business portfolio of a person who connects it, through the Business Management APIs.',
+    login: 'Facebook Login for Business',
+    requires: [],
+    reviewerNeeds: [
+      'A feature of your app that reads or changes business portfolio data through the API, such as the businesses a customer manages or the assets shared with your business.',
+      'The business-facing screen where that happens, not the screens your end customers see.',
+      "A reason you need it. For WhatsApp it is optional and only needed for programmatic access to a business portfolio, and asking for a permission you don't use is a common reason for rejection.",
+    ],
+    screencast: [
+      'Log in as a person who manages a business portfolio and approve the business_management permission.',
+      'Open the screen in your app that shows data read from the business portfolio, for example the business picked during signup.',
+      'Show the action your app takes with it, for example linking that business to the customer account in your app.',
+    ],
+    notes: `We use business_management to <what: read the business portfolio a customer connects, list the businesses they manage> in <app name>, so that <why the feature needs it>.
+
+Steps to test:
+1. Open <app URL> and log in. <Test account, if needed: email and password.>
+2. Click <button name> and log in with Facebook Login for Business, choosing the business portfolio <test business name>.
+3. On <screen name>, you will see <what the screen shows> for that business.`,
+    docs: [reference('business_management'), WHATSAPP_PERMISSIONS, WHATSAPP_APP_REVIEW],
+  },
   {
     permission: 'instagram_business_basic',
     product: 'Instagram',
@@ -222,6 +257,68 @@ Steps to test:
 
 <If requested for another permission:> We request pages_read_engagement as a dependency of <main permission>.`,
     docs: [reference('pages_read_engagement'), SCREEN_RECORDINGS],
+  },
+  {
+    permission: 'whatsapp_business_management',
+    product: 'WhatsApp',
+    summary:
+      'Lets your app read and manage a WhatsApp Business Account: its settings, phone numbers, message templates and analytics, and the webhooks about account changes.',
+    login: 'Facebook Login for Business',
+    requires: [],
+    reviewerNeeds: [
+      'A message template being created in your app, or in WhatsApp Manager if your app has no template screen.',
+      'The business-facing side of your app, where a customer manages their WhatsApp Business Account, not the chat your end customers see.',
+      'If customers connect their own accounts through Embedded Signup, that signup flow, since it needs Advanced access to this permission to onboard anyone outside your business.',
+    ],
+    screencast: [
+      'Connect a WhatsApp Business Account through Embedded Signup (or show the one already connected), and show its phone number in your app.',
+      'Open the template screen in your app and create a message template for your use case.',
+      'Show the new template in its list with its status, for example pending review.',
+    ],
+    notes: `We use whatsapp_business_management so that businesses using <app name> can <what: manage their message templates, see their phone numbers, read analytics> for their WhatsApp Business Account.
+
+Steps to test:
+1. Open <app URL> and log in. <Test account, if needed: email and password.>
+2. Click <button name> to connect a WhatsApp Business Account through Embedded Signup. <Or: the test account already has one connected.>
+3. Open <screen name> and create a message template named <template name>.
+4. The template appears in the list with its review status.`,
+    docs: [
+      WHATSAPP_PERMISSIONS,
+      WHATSAPP_APP_REVIEW,
+      WHATSAPP_EMBEDDED_SIGNUP,
+      WHATSAPP_SAMPLE_SUBMISSION,
+    ],
+  },
+  {
+    permission: 'whatsapp_business_messaging',
+    product: 'WhatsApp',
+    summary:
+      'Lets your app send WhatsApp messages from a business phone number, receive the incoming message and status webhooks, and handle media and the business profile for that number.',
+    login: 'Facebook Login for Business',
+    requires: ['whatsapp_business_management'],
+    reviewerNeeds: [
+      'A message sent from your app to a WhatsApp user number, and that message shown on the WhatsApp app or WhatsApp Web of the receiving phone.',
+      'A reply from that WhatsApp user arriving back in your app, so the reviewer sees both directions.',
+      'Free-form messages only inside the 24 hour window after the user last wrote. Outside it, your app sends an approved template.',
+      'A real screen recording, not screenshots, together with a written description of how your app uses the permission.',
+      "If your app only messages through your own business's WhatsApp account, check the WhatsApp app review page first: you may not need App Review at all.",
+    ],
+    screencast: [
+      'Show the connected WhatsApp Business Account and the business phone number your app sends from.',
+      'From your app, send a message to a WhatsApp user number, using an approved template if that number has not written first.',
+      'Show the message arriving on the receiving phone, in the WhatsApp app or WhatsApp Web.',
+      'Reply from that phone and show the reply arriving in your app.',
+    ],
+    notes: `We use whatsapp_business_messaging so that businesses using <app name> can <what: send order updates, answer customer questions> on WhatsApp from their business phone number.
+
+Steps to test:
+1. Open <app URL> and log in. <Test account, if needed: email and password.>
+2. Open <screen name>. The business number <test phone number> is already connected.
+3. Send a message to <recipient number> with the template <template name>.
+4. The message arrives on that number in WhatsApp. Replies from that number appear in <screen name>.
+
+We only send free-form messages within 24 hours of the user's last message. Outside that window we send approved templates.`,
+    docs: [WHATSAPP_PERMISSIONS, WHATSAPP_APP_REVIEW, WHATSAPP_SAMPLE_SUBMISSION],
   },
 ];
 

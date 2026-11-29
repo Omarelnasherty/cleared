@@ -57,6 +57,23 @@ describe('playbooks', () => {
     }
   });
 
+  test('has the WhatsApp playbooks with Facebook Login for Business', () => {
+    const messaging = getPlaybook('whatsapp_business_messaging');
+    const management = getPlaybook('whatsapp_business_management');
+    const business = getPlaybook('business_management');
+    expect(messaging?.requires).toEqual(['whatsapp_business_management']);
+    expect(management?.requires).toEqual([]);
+    expect(business?.requires).toEqual([]);
+    for (const playbook of [messaging, management, business]) {
+      expect(playbook?.login).toBe('Facebook Login for Business');
+      expect(formatPlaybook(playbook as Playbook)).toContain(
+        'log in with Facebook Login for Business',
+      );
+    }
+    expect(management?.reviewerNeeds.join(' ')).toContain('message template');
+    expect(messaging?.reviewerNeeds.join(' ')).toContain('24 hour window');
+  });
+
   test('every playbook prints without promising approval', () => {
     for (const playbook of listPlaybooks()) {
       const text = formatPlaybook(playbook);
