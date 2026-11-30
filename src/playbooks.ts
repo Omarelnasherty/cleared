@@ -41,6 +41,10 @@ const INSTAGRAM_MESSAGING =
   'https://developers.facebook.com/docs/instagram-platform/instagram-api-with-instagram-login/messaging-api';
 const INSTAGRAM_WEBHOOKS = 'https://developers.facebook.com/docs/instagram-platform/webhooks';
 
+const ACCESS_LEVELS = 'https://developers.facebook.com/docs/graph-api/overview/access-levels';
+const LOGIN_USE_CASE =
+  'https://developers.facebook.com/documentation/development/create-an-app/facebook-login-use-case';
+
 const WHATSAPP_DOCS = 'https://developers.facebook.com/documentation/business-messaging/whatsapp';
 const WHATSAPP_PERMISSIONS = `${WHATSAPP_DOCS}/permissions/`;
 const WHATSAPP_APP_REVIEW = `${WHATSAPP_DOCS}/solution-providers/app-review`;
@@ -82,6 +86,34 @@ Steps to test:
 2. Click <button name> and log in with Facebook Login for Business, choosing the business portfolio <test business name>.
 3. On <screen name>, you will see <what the screen shows> for that business.`,
     docs: [reference('business_management'), WHATSAPP_PERMISSIONS, WHATSAPP_APP_REVIEW],
+  },
+  {
+    permission: 'email',
+    product: 'Facebook Login',
+    summary:
+      'Lets your app read the primary email address of a person who logs in with Facebook Login.',
+    login: 'Facebook Login',
+    requires: [],
+    reviewerNeeds: [
+      'First check whether you need App Review at all: Consumer apps get Advanced Access to email automatically. Business apps request Advanced Access through App Review, after business verification.',
+      'The email address read at login used in your app, for example to create the account, show it on the profile screen or send a receipt.',
+      'Email used only to talk to the person or let them log in. Do not use it for unsolicited messages, and follow the email laws that apply to you.',
+      'With Facebook Login for Business, email requested together with at least one other permission, since it cannot be requested on its own there.',
+    ],
+    screencast: [
+      'Approve the email permission in the Facebook Login dialog.',
+      'Back in your app, show where the email address appears (read from GET /me?fields=email), for example the new account or the profile screen.',
+      'Show the feature that uses it, for example the welcome message or a receipt sent to that address.',
+    ],
+    notes: `We use email to <what: create the account, send receipts, let people log in to the same account on another device> for people who log in to <app name> with Facebook Login.
+
+Steps to test:
+1. Open <app URL> and click <button name> to log in with Facebook Login.
+2. Approve the email permission in the login dialog.
+3. On <screen name>, you will see the email address of the account. <Say what the app sends to it, if anything.>
+
+We do not share the email address or use it for messages the person did not ask for.`,
+    docs: [reference('email'), ACCESS_LEVELS, LOGIN_USE_CASE],
   },
   {
     permission: 'instagram_business_basic',
@@ -257,6 +289,33 @@ Steps to test:
 
 <If requested for another permission:> We request pages_read_engagement as a dependency of <main permission>.`,
     docs: [reference('pages_read_engagement'), SCREEN_RECORDINGS],
+  },
+  {
+    permission: 'public_profile',
+    product: 'Facebook Login',
+    summary:
+      'Lets your app read the default public profile fields of a person who logs in, such as their app-scoped ID, name and profile picture.',
+    login: 'Facebook Login',
+    requires: [],
+    reviewerNeeds: [
+      'First check whether you need App Review at all: every Facebook Login grants public_profile, and Consumer apps get Advanced Access to it automatically. Business apps request Advanced Access through App Review, after business verification.',
+      'The profile data read at login shown in your app, for example the name and picture on the account screen.',
+      'Without Advanced Access, only people with a role on your app can log in. Check the Advanced Access column in App Review before you switch to Live mode.',
+    ],
+    screencast: [
+      'Finish the Facebook Login dialog.',
+      'Back in your app, show the name and profile picture of the account (read from GET /me?fields=id,name,picture).',
+      'Show where your app uses them next, for example the profile screen or the author name on content the person creates.',
+    ],
+    notes: `We use public_profile to identify the people who log in to <app name> with Facebook Login and to show their name and profile picture in <screen name>.
+
+Steps to test:
+1. Open <app URL> and click <button name> to log in with Facebook Login.
+2. Finish the login dialog.
+3. On <screen name>, you will see the name and profile picture of the account.
+
+<If requested for another permission:> We request public_profile as part of Facebook Login, for <main permission>.`,
+    docs: [reference('public_profile'), ACCESS_LEVELS, LOGIN_USE_CASE],
   },
   {
     permission: 'whatsapp_business_management',

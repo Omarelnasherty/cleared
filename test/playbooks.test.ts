@@ -74,6 +74,21 @@ describe('playbooks', () => {
     expect(messaging?.reviewerNeeds.join(' ')).toContain('24 hour window');
   });
 
+  test('has the Login playbooks with Facebook Login', () => {
+    for (const name of ['email', 'public_profile']) {
+      const playbook = getPlaybook(name);
+      expect(playbook?.login).toBe('Facebook Login');
+      expect(playbook?.requires).toEqual([]);
+      expect(playbook?.reviewerNeeds[0]).toContain('Advanced Access');
+      expect(playbook?.docs).toContain(
+        `https://developers.facebook.com/docs/permissions/reference/${name}/`,
+      );
+    }
+    expect(getPlaybook('email')?.reviewerNeeds.join(' ')).toContain(
+      'cannot be requested on its own',
+    );
+  });
+
   test('every playbook prints without promising approval', () => {
     for (const playbook of listPlaybooks()) {
       const text = formatPlaybook(playbook);

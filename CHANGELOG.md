@@ -3,6 +3,7 @@
 ## Unreleased
 
 - Add the WhatsApp playbooks: `whatsapp_business_messaging`, `whatsapp_business_management` and `business_management`. They use Facebook Login for Business, the login behind Embedded Signup.
+- Add the Login playbooks: `email` and `public_profile`. Both start by checking whether the app needs App Review at all, since Consumer apps get Advanced Access to them automatically.
 
 ## 0.2.1 (2026-11-28)
 

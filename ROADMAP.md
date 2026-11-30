@@ -34,7 +34,7 @@ One small step at a time. Checked items are done.
 - [x] Messenger: `pages_messaging`, `pages_manage_metadata`, `pages_read_engagement`
 - [x] Instagram: `instagram_business_basic`, `instagram_business_manage_messages`
 - [x] WhatsApp: `whatsapp_business_messaging`, `whatsapp_business_management`, `business_management`
-- [ ] Login: `email`, `public_profile`
+- [x] Login: `email`, `public_profile`
 - [ ] Privacy policy checklist: the sections reviewers look for, as a checklist, not generated legal text
 - [ ] Rejection pages for screencasts, reviewer notes and permission use, same format
 - [ ] Prepare 0.3.0
