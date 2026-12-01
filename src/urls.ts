@@ -122,7 +122,7 @@ export async function checkPolicyPage(
             id: `${page.id}.deletion`,
             status: 'manual',
             title: `${page.name} does not seem to explain how to request data deletion`,
-            detail: `No mention of deletion was found in the page HTML. Make sure the policy tells people how to ask for their data to be deleted, for example an email address or a form, and that it is in the HTML, not only added by JavaScript. See ${TERMS}`,
+            detail: `No mention of deletion was found in the page HTML. Make sure the policy tells people how to ask for their data to be deleted, for example an email address or a form, and that it is in the HTML, not only added by JavaScript. Run cleared privacy-policy for the full checklist, and see ${TERMS}`,
           },
     );
   }

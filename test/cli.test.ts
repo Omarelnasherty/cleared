@@ -60,6 +60,15 @@ describe('cleared', () => {
     expect(stdout).not.toContain(secret);
   });
 
+  test('privacy-policy prints the checklist as text or JSON', async () => {
+    const text = await run(['privacy-policy']);
+    expect(text.code).toBe(0);
+    expect(text.stdout).toContain('Privacy policy checklist');
+    const json = await run(['privacy-policy', '--json']);
+    expect(JSON.parse(json.stdout).map((check: { id: string }) => check.id)).toContain('deletion');
+    expect((await run(['privacy-policy', 'extra'])).code).toBe(2);
+  });
+
   test('prints help and the version', async () => {
     expect((await run([])).stdout).toContain('Usage: cleared');
     expect((await run(['--help'])).code).toBe(0);

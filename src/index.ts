@@ -24,6 +24,12 @@ export {
   screencastStart,
 } from './playbooks.js';
 export {
+  formatPrivacyPolicyChecklist,
+  type PolicyCheck,
+  PRIVACY_POLICY_DOCS,
+  privacyPolicyChecklist,
+} from './privacy-policy.js';
+export {
   type ParseSignedRequestOptions,
   parseSignedRequest,
   SignedRequestError,

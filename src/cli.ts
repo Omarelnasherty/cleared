@@ -2,6 +2,7 @@ import { parseArgs } from 'node:util';
 import { formatReport, runDoctor } from './doctor.js';
 import { version } from './index.js';
 import { formatPlaybook, getPlaybook, listPlaybooks } from './playbooks.js';
+import { formatPrivacyPolicyChecklist, privacyPolicyChecklist } from './privacy-policy.js';
 
 export interface CliIo {
   env: Record<string, string | undefined>;
@@ -18,9 +19,10 @@ const USAGE = `Usage: cleared <command> [options]
 Commands:
   doctor                 Check your app before you submit it for Meta App Review
   playbook [permission]  Show what to prepare for a permission, or list them all
+  privacy-policy         Show what a reviewer looks for in your privacy policy
 
 Options:
-  --json                Print the report or playbook as JSON
+  --json                Print the output as JSON
   --deletion-url <url>  Send a signed test request to your data deletion callback
   -h, --help            Show this help
   -v, --version         Show the version
@@ -57,6 +59,14 @@ export async function main(argv: string[], io: CliIo): Promise<number> {
   }
   if (command === 'playbook' && rest.length <= 1) {
     return playbook(rest[0], values.json === true, io);
+  }
+  if (command === 'privacy-policy' && rest.length === 0) {
+    io.stdout(
+      values.json
+        ? `${JSON.stringify(privacyPolicyChecklist(), null, 2)}\n`
+        : formatPrivacyPolicyChecklist({ color: useColor(io) }),
+    );
+    return 0;
   }
   if (command !== 'doctor' || rest.length > 0) {
     io.stderr(`Unknown command: ${positionals.join(' ')}\n\n${USAGE}`);
