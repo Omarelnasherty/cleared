@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'vitest';
 import { type CliIo, main } from '../src/cli.js';
 import { formatPlaybook, getPlaybook, listPlaybooks, type Playbook } from '../src/playbooks.js';
+import { rejectionPageUrl } from '../src/rejections.js';
 
 async function run(argv: string[], isTTY = false) {
   let stdout = '';
@@ -118,6 +119,12 @@ describe('playbooks', () => {
     expect(text).toContain('  1. Start logged out');
     expect(text).not.toContain('\x1b[');
     expect(text).not.toMatch(/guarantee/i);
+  });
+
+  test('links to the screencast rejection page', () => {
+    const playbook = getPlaybook('pages_messaging');
+    if (!playbook) throw new Error('missing playbook');
+    expect(formatPlaybook(playbook)).toContain(rejectionPageUrl('screencastNotAligned'));
   });
 });
 

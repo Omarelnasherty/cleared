@@ -226,7 +226,7 @@ Prints what a reviewer looks for in your privacy policy: a public URL, your own 
 
 ## Callbacks guide
 
-[docs/callbacks.md](docs/callbacks.md) covers where the URLs go in the App Dashboard, what to change before going live, and how to test with a signed request. [examples/express](examples/express) is a working app you can run locally. If Meta reports a problem with a callback, a webhook or your privacy policy URL, look up the exact message in [docs/rejections](docs/rejections/README.md).
+[docs/callbacks.md](docs/callbacks.md) covers where the URLs go in the App Dashboard, what to change before going live, and how to test with a signed request. [examples/express](examples/express) is a working app you can run locally. If Meta reports a problem with a callback, a webhook, your privacy policy URL or your screencast, look up the exact message in [docs/rejections](docs/rejections/README.md).
 
 ## Still stuck?
 

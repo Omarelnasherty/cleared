@@ -36,7 +36,8 @@ One small step at a time. Checked items are done.
 - [x] WhatsApp: `whatsapp_business_messaging`, `whatsapp_business_management`, `business_management`
 - [x] Login: `email`, `public_profile`
 - [x] Privacy policy checklist: the sections reviewers look for, as a checklist, not generated legal text
-- [ ] Rejection pages for screencasts, reviewer notes and permission use, same format
+- [x] Rejection pages for App Review, same format: `Screencast Not Aligned with Use Case Details`, linked from `cleared playbook`
+- [ ] More App Review rejection pages: reviewer notes, test credentials and permission use, once their exact wording is confirmed from Meta's docs or public developer reports
 - [ ] Prepare 0.3.0
 
 ## 1.0

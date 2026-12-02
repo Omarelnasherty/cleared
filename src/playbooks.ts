@@ -1,3 +1,5 @@
+import { rejectionPageUrl } from './rejections.js';
+
 /** The login products a playbook can use. */
 export type Login =
   | 'Facebook Login'
@@ -414,6 +416,11 @@ export function formatPlaybook(playbook: Playbook, options: { color?: boolean } 
   lines.push(...playbook.notes.split('\n').map((line) => (line ? `  ${line}` : '')), '');
   lines.push(heading('Docs'));
   lines.push(...playbook.docs.map((url) => `  ${url}`), '');
+  lines.push(
+    'Rejected with "Screencast Not Aligned with Use Case Details"? See:',
+    `  ${rejectionPageUrl('screencastNotAligned')}`,
+    '',
+  );
   lines.push(
     'A complete submission makes a rejection less likely, but the reviewer always makes the final call.',
   );

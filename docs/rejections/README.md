@@ -29,9 +29,15 @@ Meta doesn't report failed deauthorize calls: it sends the request once and does
 | [The URL couldn't be validated. Callback verification failed with the following errors](the-url-couldnt-be-validated-callback-verification-failed.md) | The App Dashboard, when you verify and save a callback URL |
 | [The URL couldn't be validated. Response does not match challenge](the-url-couldnt-be-validated-response-does-not-match-challenge.md)                 | The App Dashboard, when you verify and save a callback URL |
 
-## From the doctor
+## App Review
 
-When a `cleared doctor` finding matches one of these messages, the report links to its page, in the text output and as `docs` in the JSON.
+| Message                                                                                         | Where you see it                                      |
+| ----------------------------------------------------------------------------------------------- | ----------------------------------------------------- |
+| [Screencast Not Aligned with Use Case Details](screencast-not-aligned-with-use-case-details.md) | The App Review results, next to a rejected permission |
+
+## From the CLI
+
+When a `cleared doctor` finding matches one of these messages, the report links to its page, in the text output and as `docs` in the JSON. `cleared playbook` links to the App Review pages.
 
 ## Format
 
