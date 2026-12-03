@@ -37,7 +37,7 @@ One small step at a time. Checked items are done.
 - [x] Login: `email`, `public_profile`
 - [x] Privacy policy checklist: the sections reviewers look for, as a checklist, not generated legal text
 - [x] Rejection pages for App Review, same format: `Screencast Not Aligned with Use Case Details`, linked from `cleared playbook`
-- [ ] More App Review rejection pages: reviewer notes, test credentials and permission use, once their exact wording is confirmed from Meta's docs or public developer reports
+- [x] More App Review rejection pages: reviewer notes and permission use, linked from `cleared playbook`. The test credentials message couldn't be confirmed and moved to Later
 - [ ] Prepare 0.3.0
 
 ## 1.0
@@ -51,5 +51,6 @@ One small step at a time. Checked items are done.
 
 - More callback rejection pages: the App Dashboard errors when saving the data deletion URL, and App Review notes about data deletion, once their exact wording is confirmed from Meta's docs or public developer reports
 - Rejection pages for the app icon and category, once the wording the App Dashboard shows today is confirmed from Meta's docs or public developer reports
+- An App Review rejection page for test credentials that don't work, once its exact wording is confirmed from Meta's docs or public developer reports
 - Fastify adapter
 - Python port

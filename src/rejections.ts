@@ -8,6 +8,8 @@ export const REJECTION_PAGES = {
   webhookVerificationFailed: 'the-url-couldnt-be-validated-callback-verification-failed.md',
   webhookChallenge: 'the-url-couldnt-be-validated-response-does-not-match-challenge.md',
   screencastNotAligned: 'screencast-not-aligned-with-use-case-details.md',
+  unableToVerify: 'we-were-unable-to-verify-the-requested-permissions.md',
+  useCaseInvalid: 'we-have-determined-that-your-apps-use-case-is-invalid.md',
 } as const;
 
 export function rejectionPageUrl(page: keyof typeof REJECTION_PAGES): string {

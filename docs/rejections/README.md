@@ -31,9 +31,11 @@ Meta doesn't report failed deauthorize calls: it sends the request once and does
 
 ## App Review
 
-| Message                                                                                         | Where you see it                                      |
-| ----------------------------------------------------------------------------------------------- | ----------------------------------------------------- |
-| [Screencast Not Aligned with Use Case Details](screencast-not-aligned-with-use-case-details.md) | The App Review results, next to a rejected permission |
+| Message                                                                                                                                                                                                       | Where you see it                                         |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------- |
+| [Screencast Not Aligned with Use Case Details](screencast-not-aligned-with-use-case-details.md)                                                                                                               | The App Review results, next to a rejected permission    |
+| [While reviewing this submission, we were unable to verify the requested permissions](we-were-unable-to-verify-the-requested-permissions.md)                                                                  | The reviewer's notes on a rejected permission            |
+| [We have determined that your app's use case for the requested permission or feature is invalid or is not needed to support its core functionality](we-have-determined-that-your-apps-use-case-is-invalid.md) | The reviewer's notes on a rejected permission or feature |
 
 ## From the CLI
 

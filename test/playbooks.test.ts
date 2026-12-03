@@ -121,10 +121,13 @@ describe('playbooks', () => {
     expect(text).not.toMatch(/guarantee/i);
   });
 
-  test('links to the screencast rejection page', () => {
+  test('links to the App Review rejection pages', () => {
     const playbook = getPlaybook('pages_messaging');
     if (!playbook) throw new Error('missing playbook');
-    expect(formatPlaybook(playbook)).toContain(rejectionPageUrl('screencastNotAligned'));
+    const text = formatPlaybook(playbook);
+    for (const page of ['screencastNotAligned', 'unableToVerify', 'useCaseInvalid'] as const) {
+      expect(text).toContain(rejectionPageUrl(page));
+    }
   });
 });
 

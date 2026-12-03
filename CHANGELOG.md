@@ -6,6 +6,7 @@
 - Add the Login playbooks: `email` and `public_profile`. Both start by checking whether the app needs App Review at all, since Consumer apps get Advanced Access to them automatically.
 - Add `cleared privacy-policy` and [docs/privacy-policy.md](docs/privacy-policy.md): the sections a reviewer looks for in a privacy policy, as a checklist. The doctor points to it when it can't find a mention of deletion.
 - Add a rejection page for `Screencast Not Aligned with Use Case Details`, the App Review reason given when the recording doesn't show the flow the notes describe. `cleared playbook` links to it.
+- Add rejection pages for two App Review reviewer notes: `While reviewing this submission, we were unable to verify the requested permissions` and `We have determined that your app's use case for the requested permission or feature is invalid or is not needed to support its core functionality`. `cleared playbook` now lists all three App Review pages.
 
 ## 0.2.1 (2026-11-28)
 

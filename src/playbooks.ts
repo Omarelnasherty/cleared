@@ -396,6 +396,15 @@ export function getPlaybook(permission: string): Playbook | undefined {
 
 const GREEN = '43;214;123';
 
+const APP_REVIEW_REJECTIONS = [
+  { message: 'Screencast Not Aligned with Use Case Details', key: 'screencastNotAligned' },
+  { message: 'We were unable to verify the requested permissions', key: 'unableToVerify' },
+  {
+    message: 'Use case is invalid or not needed to support core functionality',
+    key: 'useCaseInvalid',
+  },
+] as const;
+
 /** Formats a playbook as plain text for the terminal. */
 export function formatPlaybook(playbook: Playbook, options: { color?: boolean } = {}): string {
   const heading = (text: string) => (options.color ? `\x1b[38;2;${GREEN}m${text}\x1b[39m` : text);
@@ -416,11 +425,11 @@ export function formatPlaybook(playbook: Playbook, options: { color?: boolean } 
   lines.push(...playbook.notes.split('\n').map((line) => (line ? `  ${line}` : '')), '');
   lines.push(heading('Docs'));
   lines.push(...playbook.docs.map((url) => `  ${url}`), '');
-  lines.push(
-    'Rejected with "Screencast Not Aligned with Use Case Details"? See:',
-    `  ${rejectionPageUrl('screencastNotAligned')}`,
-    '',
-  );
+  lines.push(heading('If it was rejected'));
+  for (const page of APP_REVIEW_REJECTIONS) {
+    lines.push(`  ${page.message}`, `    ${rejectionPageUrl(page.key)}`);
+  }
+  lines.push('');
   lines.push(
     'A complete submission makes a rejection less likely, but the reviewer always makes the final call.',
   );
