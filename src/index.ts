@@ -1,5 +1,5 @@
 /** The version of this package. */
-export const version = '0.2.1';
+export const version = '0.3.0';
 
 export {
   createDeauthorizeHandler,

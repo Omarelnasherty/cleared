@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 0.3.0 (2026-12-04)
+
 - Add the WhatsApp playbooks: `whatsapp_business_messaging`, `whatsapp_business_management` and `business_management`. They use Facebook Login for Business, the login behind Embedded Signup.
 - Add the Login playbooks: `email` and `public_profile`. Both start by checking whether the app needs App Review at all, since Consumer apps get Advanced Access to them automatically.
 - Add `cleared privacy-policy` and [docs/privacy-policy.md](docs/privacy-policy.md): the sections a reviewer looks for in a privacy policy, as a checklist. The doctor points to it when it can't find a mention of deletion.

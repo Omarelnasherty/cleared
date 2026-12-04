@@ -38,7 +38,7 @@ One small step at a time. Checked items are done.
 - [x] Privacy policy checklist: the sections reviewers look for, as a checklist, not generated legal text
 - [x] Rejection pages for App Review, same format: `Screencast Not Aligned with Use Case Details`, linked from `cleared playbook`
 - [x] More App Review rejection pages: reviewer notes and permission use, linked from `cleared playbook`. The test credentials message couldn't be confirmed and moved to Later
-- [ ] Prepare 0.3.0
+- [x] Prepare 0.3.0
 
 ## 1.0
 
