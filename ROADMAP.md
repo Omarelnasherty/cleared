@@ -42,7 +42,7 @@ One small step at a time. Checked items are done.
 
 ## 1.0
 
-- [ ] `cleared init`: add the callbacks to an existing Express or Next.js project
+- [x] `cleared init`: add the callbacks to an existing Express or Next.js project
 - [ ] Docs site on GitHub Pages built from `docs/` with a small static script (no framework), a clear title and description on every page, a sitemap, and the brand colors
 - [ ] Final docs pass
 - [ ] Prepare 1.0.0

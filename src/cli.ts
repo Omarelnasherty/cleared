@@ -1,6 +1,7 @@
 import { parseArgs } from 'node:util';
 import { formatReport, runDoctor } from './doctor.js';
 import { version } from './index.js';
+import { type Framework, InitError, planInit, writeInit } from './init.js';
 import { formatPlaybook, getPlaybook, listPlaybooks } from './playbooks.js';
 import { formatPrivacyPolicyChecklist, privacyPolicyChecklist } from './privacy-policy.js';
 
@@ -12,18 +13,25 @@ export interface CliIo {
   isTTY: boolean;
   /** The fetch used for Graph API calls. Default the global fetch. */
   fetch?: typeof globalThis.fetch;
+  /** The directory `init` works in. Default the process working directory. */
+  cwd?: string;
 }
 
 const USAGE = `Usage: cleared <command> [options]
 
 Commands:
   doctor                 Check your app before you submit it for Meta App Review
+  init                   Add the callbacks to an Express or Next.js project
   playbook [permission]  Show what to prepare for a permission, or list them all
   privacy-policy         Show what a reviewer looks for in your privacy policy
 
 Options:
   --json                Print the output as JSON
   --deletion-url <url>  Send a signed test request to your data deletion callback
+  --url <url>           init: the public URL of your app, like https://example.com
+  --framework <name>    init: express or next, when it can't be detected
+  --dry-run             init: show the files without writing them
+  --force               init: overwrite files that already exist
   -h, --help            Show this help
   -v, --version         Show the version
 
@@ -59,6 +67,9 @@ export async function main(argv: string[], io: CliIo): Promise<number> {
   }
   if (command === 'playbook' && rest.length <= 1) {
     return playbook(rest[0], values.json === true, io);
+  }
+  if (command === 'init' && rest.length === 0) {
+    return init(values, io);
   }
   if (command === 'privacy-policy' && rest.length === 0) {
     io.stdout(
@@ -108,6 +119,74 @@ function playbook(permission: string | undefined, json: boolean, io: CliIo): num
   return 0;
 }
 
+const PAINT = { green: '43;214;123', amber: '242;169;59' };
+
+async function init(values: ReturnType<typeof parse>['values'], io: CliIo): Promise<number> {
+  const framework = values.framework;
+  if (framework !== undefined && framework !== 'express' && framework !== 'next') {
+    io.stderr(`--framework must be express or next. Got: ${framework}\n`);
+    return 2;
+  }
+  const cwd = io.cwd ?? process.cwd();
+  const color = useColor(io);
+  const paint = (rgb: string, text: string) => (color ? `\x1b[38;2;${rgb}m${text}\x1b[39m` : text);
+
+  try {
+    const plan = await planInit({
+      cwd,
+      ...(framework && { framework: framework as Framework }),
+      ...(values.url !== undefined && { url: values.url }),
+    });
+    const written = await writeInit(cwd, plan, {
+      force: values.force === true,
+      dryRun: values['dry-run'] === true,
+    });
+
+    const name = plan.framework === 'next' ? 'Next.js' : 'Express';
+    const lang = plan.typescript ? 'TypeScript' : 'JavaScript';
+    const lines = [`cleared init ${version} (${name}, ${lang})`, ''];
+    for (const file of written) {
+      if (file.result === 'skipped') {
+        lines.push(
+          `  ${paint(PAINT.amber, '!')} Kept ${file.path}, it already exists. Use --force to overwrite it.`,
+        );
+      } else {
+        const verb = values['dry-run']
+          ? 'Would write'
+          : file.result === 'created'
+            ? 'Created'
+            : 'Overwrote';
+        lines.push(`  ${paint(PAINT.green, '✓')} ${verb} ${file.path}`);
+      }
+    }
+    if (plan.placeholderUrl) {
+      lines.push(
+        `  ${paint(PAINT.amber, '!')} The URLs use ${plan.url}. Run again with --url and --force, or edit them.`,
+      );
+    }
+
+    const steps = [
+      ...(plan.framework === 'express'
+        ? [`Mount the router from ${plan.mainFile} in your app: app.use(metaRouter)`]
+        : []),
+      `Write deleteUserData and revokeSessions in ${plan.mainFile}. Until then they throw and the callbacks answer 500.`,
+      `Replace the in-memory store in ${plan.mainFile} with one backed by your database.`,
+      'Set META_APP_SECRET in the environment of your server.',
+      `In the App Dashboard, set the data deletion callback URL to ${plan.url}/meta/deletion and the deauthorize callback URL to ${plan.url}/meta/deauthorize.`,
+      `Deploy, then test: npx @omarelnasherty/cleared doctor --deletion-url ${plan.url}/meta/deletion`,
+    ];
+    lines.push('', 'Next steps:', ...steps.map((step, i) => `  ${i + 1}. ${step}`), '');
+    io.stdout(`${lines.join('\n')}\n`);
+    return 0;
+  } catch (error) {
+    if (error instanceof InitError) {
+      io.stderr(`${error.message}\n`);
+      return 2;
+    }
+    throw error;
+  }
+}
+
 function parse(argv: string[]) {
   return parseArgs({
     args: argv,
@@ -115,6 +194,10 @@ function parse(argv: string[]) {
     options: {
       json: { type: 'boolean' },
       'deletion-url': { type: 'string' },
+      url: { type: 'string' },
+      framework: { type: 'string' },
+      'dry-run': { type: 'boolean' },
+      force: { type: 'boolean' },
       help: { type: 'boolean', short: 'h' },
       version: { type: 'boolean', short: 'v' },
     },

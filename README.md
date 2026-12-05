@@ -13,7 +13,7 @@ cleared does that work for you:
 - **Doctor.** `npx @omarelnasherty/cleared doctor` reads your app settings through the Graph API, tests your URLs, webhooks and callbacks, and tells you what will get you rejected before you submit.
 - **Playbooks.** For each common permission: what the reviewer needs to see, the screencast steps, and a template for the reviewer notes.
 
-> **Status:** 0.3.0, early development. The callbacks are ready: signed request parsing, the data deletion and deauthorize handlers, the status page and the Express and Next.js adapters, with an [example app](examples/express), a [callbacks guide](docs/callbacks.md) and the first [rejection pages](docs/rejections/README.md). `cleared doctor` checks the environment, the app settings it can read through the Graph API, your policy pages, your webhook subscriptions and, with `--deletion-url`, your data deletion callback, and lists what you need to check by hand. `cleared playbook` covers the Pages, Messenger, Instagram, WhatsApp and Login permissions: `pages_show_list`, `pages_messaging`, `pages_manage_metadata`, `pages_read_engagement`, `instagram_business_basic`, `instagram_business_manage_messages`, `whatsapp_business_messaging`, `whatsapp_business_management`, `business_management`, `email` and `public_profile`. `cleared privacy-policy` lists what a reviewer looks for in your privacy policy. Follow the [roadmap](ROADMAP.md) for the rest.
+> **Status:** 0.3.0, early development. The callbacks are ready: signed request parsing, the data deletion and deauthorize handlers, the status page and the Express and Next.js adapters, with an [example app](examples/express), a [callbacks guide](docs/callbacks.md) and the first [rejection pages](docs/rejections/README.md), and `cleared init` adds them to an Express or Next.js project. `cleared doctor` checks the environment, the app settings it can read through the Graph API, your policy pages, your webhook subscriptions and, with `--deletion-url`, your data deletion callback, and lists what you need to check by hand. `cleared playbook` covers the Pages, Messenger, Instagram, WhatsApp and Login permissions: `pages_show_list`, `pages_messaging`, `pages_manage_metadata`, `pages_read_engagement`, `instagram_business_basic`, `instagram_business_manage_messages`, `whatsapp_business_messaging`, `whatsapp_business_management`, `business_management`, `email` and `public_profile`. `cleared privacy-policy` lists what a reviewer looks for in your privacy policy. Follow the [roadmap](ROADMAP.md) for the rest.
 
 ## Install
 
@@ -22,6 +22,19 @@ npm install @omarelnasherty/cleared
 ```
 
 Requires Node.js 20 or later.
+
+## Add the callbacks to your project
+
+```
+npx @omarelnasherty/cleared init --url https://example.com
+```
+
+Run it in an Express or Next.js (App Router) project. It reads `package.json` to pick the framework, uses TypeScript when there is a `tsconfig.json`, and adds the files for the three routes under `/meta`:
+
+- Express: `meta.ts` or `meta.js` (in `src/` when you have one) with a `metaRouter` to mount with `app.use(metaRouter)`. JavaScript projects without `"type": "module"` get CommonJS, which needs Node.js 20.19 or later to load this ESM package.
+- Next.js: `lib/meta.ts` with the store, the secret and your hooks, and a `route.ts` for each callback under `app/meta/`.
+
+It never changes your existing files: a file that already exists is kept unless you pass `--force`. Add `--dry-run` to see the list first, or `--framework express|next` when it can't tell. The new `deleteUserData` and `revokeSessions` throw until you write them, so a callback can't report a deletion that didn't happen. The report ends with the next steps, including the URLs to paste in the App Dashboard.
 
 ## Data deletion callback
 

@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Add `cleared init`, which adds the data deletion, status page and deauthorize routes to an Express or Next.js App Router project, in TypeScript or JavaScript. It keeps existing files unless `--force` is passed, and `--dry-run` lists the files without writing them.
+
 ## 0.3.0 (2026-12-04)
 
 - Add the WhatsApp playbooks: `whatsapp_business_messaging`, `whatsapp_business_management` and `business_management`. They use Facebook Login for Business, the login behind Embedded Signup.
