@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Add the docs site, built from `docs/` by `npm run docs` with a small script and no dependencies. Every page gets a title, a description and a canonical link, and the build writes a sitemap and fails on a broken link or anchor. The Docs workflow publishes it to GitHub Pages once Pages is set to deploy from GitHub Actions.
 - Add `cleared init`, which adds the data deletion, status page and deauthorize routes to an Express or Next.js App Router project, in TypeScript or JavaScript. It keeps existing files unless `--force` is passed, and `--dry-run` lists the files without writing them.
 
 ## 0.3.0 (2026-12-04)

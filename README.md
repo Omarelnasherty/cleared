@@ -241,6 +241,8 @@ Prints what a reviewer looks for in your privacy policy: a public URL, your own 
 
 [docs/callbacks.md](docs/callbacks.md) covers where the URLs go in the App Dashboard, what to change before going live, and how to test with a signed request. [examples/express](examples/express) is a working app you can run locally. If Meta reports a problem with a callback, a webhook, your privacy policy URL, your screencast or your reviewer notes, look up the exact message in [docs/rejections](docs/rejections/README.md).
 
+The pages in `docs/` also build into a static site with `npm run docs`, written to `site/`.
+
 ## Still stuck?
 
 If you ran the doctor, fixed everything it found, and your app is still rejected, email me at [contact@omarelnasherty.com](mailto:contact@omarelnasherty.com) with the rejection message. I've taken apps through review for Messenger, Instagram and WhatsApp.
