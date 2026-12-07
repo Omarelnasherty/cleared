@@ -33,7 +33,7 @@ If `onDelete` throws, the status becomes `failed` and the handler answers 500. I
 | Status page, the `statusUrl` | `GET`  | `createDeletionStatusHandler`, or `deletionStatus`             |
 | Deauthorize URL              | `POST` | `createDeauthorizeHandler`, or `deauthorize`                   |
 
-To add the routes to your project, run `npx @omarelnasherty/cleared init` in an Express or Next.js project. The README has the code for the Web handlers, Express, Next.js, Hono, Bun, Deno and Workers. The data deletion handler and the status page must share one `StatusStore`.
+To add the routes to your project, run `npx @omarelnasherty/cleared init` in an Express or Next.js project. The [frameworks page](frameworks.md) has the code for Express, Next.js, Hono, Bun, Deno and Workers, and the [API reference](api.md) lists every option. The data deletion handler and the status page must share one `StatusStore`.
 
 ## Add the URLs to your app
 

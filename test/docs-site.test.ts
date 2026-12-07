@@ -3,6 +3,7 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { expect, describe as group, test } from 'vitest';
 import { buildDocs, describe, renderMarkdown, slugify } from '../scripts/build-docs.js';
+import { listPlaybooks } from '../src/playbooks.js';
 
 const out = fileURLToPath(new URL('./.tmp/site/', import.meta.url));
 
@@ -101,5 +102,44 @@ group('buildDocs', () => {
     expect(readFileSync(join(out, 'index.html'), 'utf8')).toContain(
       'href="https://github.com/Omarelnasherty/cleared/tree/main/examples/express"',
     );
+  });
+});
+
+group('docs content', () => {
+  const read = (path: string) =>
+    readFileSync(fileURLToPath(new URL(`../${path}`, import.meta.url)), 'utf8');
+
+  test('the playbooks page lists every playbook', () => {
+    const markdown = read('docs/playbooks.md');
+    for (const playbook of listPlaybooks()) {
+      const row = markdown
+        .split('\n')
+        .find((line) => line.startsWith(`| \`${playbook.permission}\` `));
+      expect(row?.split('|').map((cell) => cell.trim())[2], playbook.permission).toBe(
+        playbook.product,
+      );
+    }
+  });
+
+  test('the docs index and the nav link every guide', () => {
+    const index = read('docs/README.md');
+    for (const page of [
+      'callbacks',
+      'frameworks',
+      'doctor',
+      'playbooks',
+      'privacy-policy',
+      'api',
+    ]) {
+      expect(index).toContain(`](${page}.md)`);
+    }
+  });
+
+  test('install commands and imports use the scoped package name', () => {
+    for (const path of ['README.md', 'docs/frameworks.md', 'docs/api.md', 'docs/doctor.md']) {
+      const text = read(path);
+      expect(text, path).not.toMatch(/from 'cleared|npx cleared|npm install cleared/);
+      expect(text, path).not.toMatch(/—/);
+    }
   });
 });

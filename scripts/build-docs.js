@@ -371,8 +371,11 @@ function layout(page, pages) {
   const nav = [
     ['', 'Docs'],
     ['callbacks.html', 'Callbacks'],
-    ['privacy-policy.html', 'Privacy policy'],
+    ['frameworks.html', 'Frameworks'],
+    ['doctor.html', 'Doctor'],
+    ['playbooks.html', 'Playbooks'],
     ['rejections/', 'Rejections'],
+    ['api.html', 'API'],
   ]
     .filter(([url]) => pages.some((p) => p.url === url))
     .map(([url = '', label]) => {

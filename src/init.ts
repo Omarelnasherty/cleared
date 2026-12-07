@@ -101,7 +101,7 @@ export async function planInit(options: InitOptions): Promise<InitPlan> {
   if (!appDir) {
     if ((await exists(join(cwd, 'pages'))) || (await exists(join(cwd, 'src', 'pages')))) {
       throw new InitError(
-        'cleared init supports the Next.js App Router. This project uses the Pages Router; see the README for the Web handlers.',
+        'cleared init supports the Next.js App Router. This project uses the Pages Router: create an app/ folder, which works next to pages/, and run init again.',
       );
     }
     appDir = hasSrc ? 'src/app' : 'app';
