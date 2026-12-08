@@ -45,7 +45,7 @@ One small step at a time. Checked items are done.
 - [x] `cleared init`: add the callbacks to an existing Express or Next.js project
 - [x] Docs site on GitHub Pages built from `docs/` with a small static script (no framework), a clear title and description on every page, a sitemap, and the brand colors
 - [x] Final docs pass: move the reference out of the README into docs pages for frameworks, the doctor, the playbooks and the API, and keep the README to examples
-- [ ] Prepare 1.0.0
+- [x] Prepare 1.0.0
 
 ## Later
 

@@ -38,7 +38,7 @@ Add `--json` for a machine-readable report:
 
 ```json
 {
-  "version": "0.3.0",
+  "version": "1.0.0",
   "appId": "1234567890",
   "findings": [
     {

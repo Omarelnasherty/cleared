@@ -13,7 +13,7 @@ cleared does that work for you:
 - **Doctor.** `npx @omarelnasherty/cleared doctor` reads your app settings through the Graph API, tests your URLs, webhooks and callbacks, and flags what is likely to get you rejected before you submit.
 - **Playbooks.** For each common permission: what the reviewer needs to see, the screencast steps, and a template for the reviewer notes.
 
-> **Status:** 0.3.0, early development, heading for 1.0. The callbacks, the Express and Next.js adapters, `cleared init`, `cleared doctor`, the playbooks for 11 permissions and the privacy policy checklist all work today. The API may still change before 1.0. See the [roadmap](ROADMAP.md).
+> **Status:** 1.0.0. The callbacks, the Express and Next.js adapters, `cleared init`, `cleared doctor`, the playbooks for 11 permissions and the privacy policy checklist all work today. The public API follows semantic versioning from here. See the [roadmap](ROADMAP.md).
 
 ## Install
 
