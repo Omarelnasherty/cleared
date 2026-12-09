@@ -9,11 +9,11 @@ Getting an app through Meta App Review means the same work every time: a data de
 
 cleared does that work for you:
 
-- **Callbacks.** Data deletion and deauthorize handlers for Express, Next.js and anything that speaks the Web `Request` API, with the status page Meta expects.
+- **Callbacks.** Data deletion and deauthorize handlers for Express, Fastify, Next.js and anything that speaks the Web `Request` API, with the status page Meta expects.
 - **Doctor.** `npx @omarelnasherty/cleared doctor` reads your app settings through the Graph API, tests your URLs, webhooks and callbacks, and flags what is likely to get you rejected before you submit.
 - **Playbooks.** For each common permission: what the reviewer needs to see, the screencast steps, and a template for the reviewer notes.
 
-> **Status:** 1.0.0. The callbacks, the Express and Next.js adapters, `cleared init`, `cleared doctor`, the playbooks for 11 permissions and the privacy policy checklist all work today. The public API follows semantic versioning from here. See the [roadmap](ROADMAP.md).
+> **Status:** 1.0.0. The callbacks, the Express, Fastify and Next.js adapters, `cleared init`, `cleared doctor`, the playbooks for 11 permissions and the privacy policy checklist all work today. The public API follows semantic versioning from here. See the [roadmap](ROADMAP.md).
 
 ## Install
 
@@ -63,7 +63,7 @@ app.post(
 
 The data deletion route verifies the signed request, calls `onDelete` and answers with the `url` and `confirmation_code` Meta expects. The status page at `url` shows the code and the state in English or Arabic, as plain HTML. Use a database-backed `StatusStore` in production.
 
-The same handlers work with Next.js, Hono, Bun, Deno and Workers through the Web `Request` API: see [frameworks](docs/frameworks.md), the [callbacks guide](docs/callbacks.md) and the [API reference](docs/api.md). [examples/express](examples/express) is a working app.
+The same handlers work with Fastify, Next.js, Hono, Bun, Deno and Workers through the Web `Request` API: see [frameworks](docs/frameworks.md), the [callbacks guide](docs/callbacks.md) and the [API reference](docs/api.md). [examples/express](examples/express) is a working app.
 
 ## Check your app before you submit
 

@@ -1,6 +1,6 @@
 # API reference
 
-Everything is exported from `@omarelnasherty/cleared`, except the adapters, which live in `@omarelnasherty/cleared/express` and `@omarelnasherty/cleared/next`. The package is ESM only and needs Node.js 20 or later, or a runtime with `node:crypto` and the Web `Request` API. How the pieces fit together is in the [callbacks guide](callbacks.md).
+Everything is exported from `@omarelnasherty/cleared`, except the adapters, which live in `@omarelnasherty/cleared/express`, `@omarelnasherty/cleared/fastify` and `@omarelnasherty/cleared/next`. The package is ESM only and needs Node.js 20 or later, or a runtime with `node:crypto` and the Web `Request` API. How the pieces fit together is in the [callbacks guide](callbacks.md).
 
 ## Handlers
 
@@ -105,12 +105,13 @@ try {
 
 ## Adapters
 
-| Import                            | Exports                                                      | Returns                                  |
-| --------------------------------- | ------------------------------------------------------------ | ---------------------------------------- |
-| `@omarelnasherty/cleared/express` | `dataDeletion`, `deletionStatus`, `deauthorize`, `toExpress` | Express middleware                       |
-| `@omarelnasherty/cleared/next`    | `dataDeletion`, `deletionStatus`, `deauthorize`              | `{ POST }` or `{ GET }` for a route file |
+| Import                            | Exports                                                                   | Returns                                  |
+| --------------------------------- | ------------------------------------------------------------------------- | ---------------------------------------- |
+| `@omarelnasherty/cleared/express` | `dataDeletion`, `deletionStatus`, `deauthorize`, `toExpress`              | Express middleware                       |
+| `@omarelnasherty/cleared/fastify` | `callbacks`, `dataDeletion`, `deletionStatus`, `deauthorize`, `toFastify` | A plugin, or Fastify route handlers      |
+| `@omarelnasherty/cleared/next`    | `dataDeletion`, `deletionStatus`, `deauthorize`                           | `{ POST }` or `{ GET }` for a route file |
 
-The adapter functions take the same options as the core handlers. `toExpress(handler)` wraps any Web handler as Express middleware. Express is an optional peer dependency, needed only for the Express adapter. Examples are on the [frameworks page](frameworks.md).
+The adapter functions take the same options as the core handlers. `toExpress(handler)` and `toFastify(handler)` wrap any Web handler for their framework. The Fastify `callbacks` plugin takes `deletion`, `status` and `deauthorize` options and adds a route for each one given. Express and Fastify are optional peer dependencies, each needed only for its own adapter. Examples are on the [frameworks page](frameworks.md).
 
 ## Playbooks and the privacy policy checklist
 

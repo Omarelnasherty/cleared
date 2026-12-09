@@ -1,6 +1,6 @@
 # Frameworks
 
-The core handlers take a Web `Request` and return a `Response`. The Express and Next.js adapters wrap them, and anything else that speaks the Web API can call them directly. Every example below serves three routes under `/meta`: the data deletion URL, the status page and the deauthorize URL. What each route does is in the [callbacks guide](callbacks.md), and every option is in the [API reference](api.md).
+The core handlers take a Web `Request` and return a `Response`. The Express, Fastify and Next.js adapters wrap them, and anything else that speaks the Web API can call them directly. Every example below serves three routes under `/meta`: the data deletion URL, the status page and the deauthorize URL. What each route does is in the [callbacks guide](callbacks.md), and every option is in the [API reference](api.md).
 
 ## Add the routes with init
 
@@ -50,6 +50,39 @@ app.post(
 The middleware works with or without `express.urlencoded()` in front of it, on Express 4 and 5. A hook that throws gets a 500 response; any other error, such as a store that fails, goes to `next`. To mount any other Web handler, wrap it with `toExpress(handler)`.
 
 [examples/express](../examples/express) is a working app you can run locally.
+
+## Fastify
+
+Register the `callbacks` plugin with a prefix:
+
+```ts
+import Fastify from 'fastify';
+import { createMemoryStatusStore } from '@omarelnasherty/cleared';
+import { callbacks } from '@omarelnasherty/cleared/fastify';
+
+const app = Fastify();
+const store = createMemoryStatusStore();
+const appSecret = process.env.META_APP_SECRET!;
+
+app.register(callbacks, {
+  prefix: '/meta',
+  deletion: {
+    appSecret,
+    statusUrl: 'https://example.com/meta/deletion-status',
+    store,
+    onDelete: ({ userId }) => deleteUserData(userId),
+  },
+  status: { store, appName: 'Example App' },
+  deauthorize: {
+    appSecret,
+    onDeauthorize: ({ userId }) => revokeSessions(userId),
+  },
+});
+```
+
+That serves `POST /meta/deletion`, `GET /meta/deletion-status` and `POST /meta/deauthorize`. Leave out an option to skip its route. Meta posts the callbacks as forms, which Fastify doesn't read on its own, so the plugin adds a form parser inside its own scope; the rest of your app is unchanged. If you already registered `@fastify/formbody` or another form parser, the plugin uses that one.
+
+To pick your own paths, use `dataDeletion`, `deletionStatus` and `deauthorize`, which return route handlers, and register a form parser for the POST routes yourself. `toFastify(handler)` wraps any other Web handler. Errors go to Fastify's error handler, and a hook that throws gets a 500 response. The adapter needs Fastify 5.
 
 ## Next.js
 

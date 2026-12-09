@@ -47,10 +47,13 @@ One small step at a time. Checked items are done.
 - [x] Final docs pass: move the reference out of the README into docs pages for frameworks, the doctor, the playbooks and the API, and keep the README to examples
 - [x] Prepare 1.0.0
 
+## 1.1
+
+- [x] Fastify adapter (`cleared/fastify`): a plugin that adds the three routes and reads form bodies in its own scope, plus route handlers and `toFastify`
+
 ## Later
 
 - More callback rejection pages: the App Dashboard errors when saving the data deletion URL, and App Review notes about data deletion, once their exact wording is confirmed from Meta's docs or public developer reports
 - Rejection pages for the app icon and category, once the wording the App Dashboard shows today is confirmed from Meta's docs or public developer reports
 - An App Review rejection page for test credentials that don't work, once its exact wording is confirmed from Meta's docs or public developer reports
-- Fastify adapter
 - Python port

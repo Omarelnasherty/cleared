@@ -20,6 +20,9 @@
     "deauthorize",
     "signed-request",
     "privacy",
+    "express",
+    "fastify",
+    "nextjs",
     "cli"
   ],
   "homepage": "https://github.com/Omarelnasherty/cleared#readme",
@@ -43,6 +46,10 @@
     "./next": {
       "types": "./dist/next.d.ts",
       "default": "./dist/next.js"
+    },
+    "./fastify": {
+      "types": "./dist/fastify.d.ts",
+      "default": "./dist/fastify.js"
     }
   },
   "bin": {
@@ -56,10 +63,14 @@
     "node": ">=20"
   },
   "peerDependencies": {
-    "express": ">=4.17"
+    "express": ">=4.17",
+    "fastify": ">=5"
   },
   "peerDependenciesMeta": {
     "express": {
+      "optional": true
+    },
+    "fastify": {
       "optional": true
     }
   },
@@ -77,6 +88,7 @@
     "@types/express": "^5.0.6",
     "@types/node": "^20.19.43",
     "express": "^5.3.0",
+    "fastify": "^5.12.8",
     "typescript": "^5.9.3",
     "vitest": "^3.2.7"
   },

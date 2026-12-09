@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Add the Fastify adapter, `@omarelnasherty/cleared/fastify`. The `callbacks` plugin adds the data deletion, status page and deauthorize routes under a prefix and reads form bodies in its own scope. `dataDeletion`, `deletionStatus`, `deauthorize` and `toFastify` are there for custom routes. Fastify 5 is an optional peer dependency.
+
 ## 1.0.0 (2026-12-08)
 
 - The public API is now stable and follows semantic versioning.

@@ -10,7 +10,7 @@ npx @omarelnasherty/cleared doctor
 ## Guides
 
 - [Callbacks](callbacks.md): how a data deletion request flows, where the URLs go in the App Dashboard, and how to test the callback before going live.
-- [Frameworks](frameworks.md): `cleared init`, and the code for Express, Next.js, Hono, Bun, Deno and Workers.
+- [Frameworks](frameworks.md): `cleared init`, and the code for Express, Fastify, Next.js, Hono, Bun, Deno and Workers.
 - [Doctor](doctor.md): what `cleared doctor` checks, how to test your data deletion callback, and the JSON report.
 - [Playbooks](playbooks.md): what to prepare for each permission, and how to use a playbook for your submission.
 - [Privacy policy checklist](privacy-policy.md): what a reviewer looks for in your privacy policy. It is a checklist, not legal text.
