@@ -50,6 +50,7 @@ One small step at a time. Checked items are done.
 ## 1.1
 
 - [x] Fastify adapter (`cleared/fastify`): a plugin that adds the three routes and reads form bodies in its own scope, plus route handlers and `toFastify`
+- [x] Prepare 1.1.0
 
 ## Later
 
