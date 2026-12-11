@@ -52,9 +52,15 @@ One small step at a time. Checked items are done.
 - [x] Fastify adapter (`cleared/fastify`): a plugin that adds the three routes and reads form bodies in its own scope, plus route handlers and `toFastify`
 - [x] Prepare 1.1.0
 
+## Python port
+
+- [x] Package layout under `python/` with no dependencies, and `parse_signed_request`, tested in CI on Python 3.10, 3.12 and 3.14
+- [ ] Data deletion handler with a pluggable status store and an in-memory default
+- [ ] Deletion status page in English and Arabic, and the deauthorize handler
+- [ ] Flask and FastAPI adapters, and a Python page in the docs
+
 ## Later
 
 - More callback rejection pages: the App Dashboard errors when saving the data deletion URL, and App Review notes about data deletion, once their exact wording is confirmed from Meta's docs or public developer reports
 - Rejection pages for the app icon and category, once the wording the App Dashboard shows today is confirmed from Meta's docs or public developer reports
 - An App Review rejection page for test credentials that don't work, once its exact wording is confirmed from Meta's docs or public developer reports
-- Python port

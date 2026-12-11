@@ -7,3 +7,6 @@ coverage/
 !.env.example
 test/.tmp/
 site/
+__pycache__/
+*.egg-info/
+python/build/
