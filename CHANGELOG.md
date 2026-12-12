@@ -3,6 +3,7 @@
 ## Unreleased
 
 - Start the Python port in `python/`, with no dependencies outside the standard library. `parse_signed_request` verifies a signed request the same way as the TypeScript version. It isn't on PyPI yet.
+- Add `DataDeletionHandler` to the Python port. It takes the POST form as a mapping or the raw body, calls `on_delete` (plain or async through `handle_async`), records the status in a pluggable store with `MemoryStatusStore` as the default, and returns the same response as the TypeScript handler.
 
 ## 1.1.0 (2026-12-10)
 

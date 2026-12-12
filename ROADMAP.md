@@ -55,7 +55,7 @@ One small step at a time. Checked items are done.
 ## Python port
 
 - [x] Package layout under `python/` with no dependencies, and `parse_signed_request`, tested in CI on Python 3.10, 3.12 and 3.14
-- [ ] Data deletion handler with a pluggable status store and an in-memory default
+- [x] Data deletion handler with a pluggable status store and an in-memory default
 - [ ] Deletion status page in English and Arabic, and the deauthorize handler
 - [ ] Flask and FastAPI adapters, and a Python page in the docs
 
