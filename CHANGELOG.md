@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Point the package homepage at the docs site, and use full image URLs in the README so the banner also shows on npm.
 ## 1.1.0 (2026-12-10)
 
 - Add the Fastify adapter, `@omarelnasherty/cleared/fastify`. The `callbacks` plugin adds the data deletion, status page and deauthorize routes under a prefix and reads form bodies in its own scope. `dataDeletion`, `deletionStatus`, `deauthorize` and `toFastify` are there for custom routes. Fastify 5 is an optional peer dependency.

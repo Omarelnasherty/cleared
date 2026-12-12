@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset=".github/assets/banner-dark.png">
-    <img alt="cleared. Pass Meta App Review on the first try." src=".github/assets/banner-light.png" width="100%">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Omarelnasherty/cleared/main/.github/assets/banner-dark.png">
+    <img alt="cleared. Pass Meta App Review on the first try." src="https://raw.githubusercontent.com/Omarelnasherty/cleared/main/.github/assets/banner-light.png" width="100%">
   </picture>
 </p>
 
